@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+state/
+qdrant_storage/
+*.parquet
+*.jsonl
+*.sqlite
