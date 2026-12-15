@@ -2,7 +2,7 @@
 
 Index the [pi-ml-research](https://github.com/mahdikhashan/pi-ml-research) literature corpus on an NVIDIA GPU.
 
-Needs x86-64 Linux, Python 3.11+ and an NVIDIA driver 580 or newer.
+Needs x86-64 Linux and an NVIDIA driver 580 or newer. No root or Docker.
 
 ## Data
 
@@ -14,7 +14,9 @@ Setup, once:
 
 ```bash
 curl -L https://github.com/qdrant/qdrant/releases/download/v1.20.3/qdrant-x86_64-unknown-linux-musl.tar.gz | tar xz
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m pip install --user uv
+python3 -m uv venv --clear --python 3.11 .venv    # downloads Python 3.11 if the system's is older
+python3 -m uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 Terminal 1, the database:
