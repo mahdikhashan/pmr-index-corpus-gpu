@@ -20,12 +20,30 @@ Copy `processed/papers.parquet` and `enriched/` from the app's `<data>/retrieval
 
 ## Index
 
-Needs x86-64 Linux (glibc 2.28 or newer), Python 3.11 or newer, Docker, and an NVIDIA driver that supports CUDA 13
+Needs x86-64 Linux (glibc 2.28 or newer), Python 3.11 or newer, and an NVIDIA driver that supports CUDA 13
 (580 or newer). The CUDA libraries themselves are installed by pip.
 
+Start a Qdrant server. No Docker or root is needed; this downloads the static binary:
+
 ```bash
-docker run -d --name qdrant -p 127.0.0.1:6333:6333 -v "$PWD/qdrant_storage:/qdrant/storage" qdrant/qdrant
+curl -L https://github.com/qdrant/qdrant/releases/download/v1.20.3/qdrant-x86_64-unknown-linux-musl.tar.gz | tar xz
 ```
+
+Run it in its own terminal (or a `tmux` session) and leave it running. It stores its data in `./storage`.
+
+```bash
+QDRANT__SERVICE__HOST=127.0.0.1 ./qdrant
+```
+
+Keep `QDRANT__SERVICE__HOST=127.0.0.1`: by default Qdrant listens on every interface, without authentication.
+
+With Docker, this does the same:
+
+```bash
+docker run -d --name qdrant -p 127.0.0.1:6333:6333 -v "$PWD/storage:/qdrant/storage" qdrant/qdrant
+```
+
+Then, in another terminal:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt

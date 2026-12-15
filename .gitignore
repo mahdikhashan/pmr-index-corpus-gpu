@@ -1,7 +1,10 @@
 __pycache__/
 .venv/
 state/
-qdrant_storage/
+storage/
+snapshots/
+qdrant
+.qdrant-initialized
 *.parquet
 *.jsonl
 *.sqlite
