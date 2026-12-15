@@ -6,12 +6,13 @@ Needs x86-64 Linux and an NVIDIA driver 580 or newer. No root or Docker.
 
 ## Data
 
-On your computer, copy the corpus to the GPU machine. On macOS:
+On your computer, copy the corpus to the GPU machine. On macOS (`PORT` is the SSH port, usually 22; `scp` takes it
+as `-P`, `ssh` as `-p`):
 
 ```bash
-ssh user@gpu-machine mkdir -p pmr-index-corpus-gpu/data
+ssh -p PORT user@gpu-machine mkdir -p pmr-index-corpus-gpu/data
 cd "$HOME/Library/Application Support/pi-ml-research/retrieval"
-scp -r processed/papers.parquet enriched user@gpu-machine:pmr-index-corpus-gpu/data/
+scp -P PORT -r processed/papers.parquet enriched user@gpu-machine:pmr-index-corpus-gpu/data/
 ```
 
 ## Run
@@ -44,7 +45,7 @@ Run it again to resume. Add `--sample 3000` for a trial.
 Copy `state/index.json` and `state/manifest.sqlite` into the app's `<data>/retrieval/` folder. Then, on your computer:
 
 ```bash
-ssh -L 6333:localhost:6333 user@gpu-machine
+ssh -p PORT -L 6333:localhost:6333 user@gpu-machine
 ```
 
 ```bash
