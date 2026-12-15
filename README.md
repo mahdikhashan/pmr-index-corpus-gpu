@@ -6,7 +6,13 @@ Needs x86-64 Linux and an NVIDIA driver 580 or newer. No root or Docker.
 
 ## Data
 
-Copy `processed/papers.parquet` and `enriched/` from the app's `<data>/retrieval/` folder into `data/`.
+On your computer, copy the corpus to the GPU machine. On macOS:
+
+```bash
+ssh user@gpu-machine mkdir -p pmr-index-corpus-gpu/data
+cd "$HOME/Library/Application Support/pi-ml-research/retrieval"
+scp -r processed/papers.parquet enriched user@gpu-machine:pmr-index-corpus-gpu/data/
+```
 
 ## Run
 
